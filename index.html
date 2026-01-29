@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Organizer - Sistema de Estudos</title>
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+    
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>Knowledge Organizer</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn-icon" id="btnExport" title="Exportar dados">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="btn-icon" id="btnImport" title="Importar dados">
+                    <i class="fas fa-upload"></i>
+                </button>
+                <button class="btn-icon" id="btnStats" title="Estatísticas">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Buscar em categorias, tópicos e anotações..."
+                    autocomplete="off"
+                >
+                <button class="btn-clear" id="btnClearSearch" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="search-filters">
+                <select id="filterCategory" class="filter-select">
+                    <option value="">Todas as categorias</option>
+                </select>
+                
+                <select id="filterTopic" class="filter-select">
+                    <option value="">Todos os tópicos</option>
+                </select>
+                
+                <button class="btn-filter" id="btnToggleFilters">
+                    <i class="fas fa-sliders-h"></i>
+                    Filtros
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+        
+        <!-- SIDEBAR - CATEGORIAS -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fas fa-folder-tree"></i>
+                    Categorias
+                </h2>
+                <button class="btn-add" id="btnAddCategory">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <div class="categories-list" id="categoriesList">
+                <!-- Categorias serão inseridas aqui dinamicamente -->
+                <div class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <p>Nenhuma categoria ainda</p>
+                    <small>Clique no + para criar</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA - TÓPICOS -->
+        <section class="topics-section">
+            <div class="topics-header">
+                <h2 id="topicsSectionTitle">
+                    <i class="fas fa-book"></i>
+                    Selecione uma categoria
+                </h2>
+                <button class="btn-add" id="btnAddTopic" style="display: none;">
+                    <i class="fas fa-plus"></i>
+                    Novo Tópico
+                </button>
+            </div>
+            
+            <div class="topics-list" id="topicsList">
+                <div class="empty-state">
+                    <i class="fas fa-arrow-left"></i>
+                    <p>Selecione uma categoria ao lado</p>
+                </div>
+            </div>
+            
+            <!-- VISUALIZADOR DE TÓPICO -->
+            <div class="topic-viewer" id="topicViewer" style="display: none;">
+                <div class="topic-viewer-header">
+                    <button class="btn-back" id="btnBackToTopics">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar aos Tópicos
+                    </button>
+                    <div class="topic-viewer-actions">
+                        <button class="btn-icon" id="btnEditTopic">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon" id="btnDeleteTopicViewer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="topic-viewer-content" id="topicViewerContent">
+                    <!-- Conteúdo do tópico -->
+                </div>
+                
+                <div class="topic-viewer-notes">
+                    <div class="topic-notes-header">
+                        <h3>
+                            <i class="fas fa-sticky-note"></i>
+                            Anotações deste Tópico
+                        </h3>
+                        <button class="btn-add" id="btnAddNoteFromTopic" title="Nova Anotação">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="topic-notes-list" id="topicNotesList">
+                        <!-- Anotações do tópico -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTES AREA - ANOTAÇÕES -->
+        <section class="notes-section">
+            <div class="notes-header">
+                <h2 id="notesSectionTitle">
+                    <i class="fas fa-sticky-note"></i>
+                    Selecione um tópico
+                </h2>
+                <button class="btn-add" id="btnAddNote" style="display: none;">
+                    <i class="fas fa-plus"></i>
+                    Nova Anotação
+                </button>
+            </div>
+            
+            <div class="notes-list" id="notesList">
+                <div class="empty-state">
+                    <i class="fas fa-arrow-left"></i>
+                    <p>Selecione um tópico ao lado</p>
+                </div>
+            </div>
+            
+            <!-- VISUALIZADOR DE ANOTAÇÃO -->
+            <div class="note-viewer" id="noteViewer" style="display: none;">
+                <div class="note-viewer-header">
+                    <div class="nav-breadcrumb">
+                        <button class="btn-back-note" id="btnBackToNotesList">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar às Anotações
+                        </button>
+                        <span class="breadcrumb-separator">|</span>
+                        <button class="btn-back-home" id="btnBackToHome">
+                            <i class="fas fa-home"></i>
+                            Início
+                        </button>
+                    </div>
+                    <div class="note-actions">
+                        <button class="btn-icon" id="btnEditNote">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon" id="btnDeleteNote">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn-icon" id="btnFavoriteNote">
+                            <i class="far fa-star"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="note-viewer-content" id="noteViewerContent">
+                    <!-- Conteúdo da anotação -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL GENÉRICO -->
+    <div class="modal" id="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="btn-close" id="btnCloseModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo dinâmico -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <!-- Botões dinâmicos -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/app.js"></script>
+    
+</body>
+</html>
