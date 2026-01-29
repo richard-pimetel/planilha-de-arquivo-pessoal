@@ -96,6 +96,7 @@ const UI = {
             btnImport: document.getElementById('btnImport'),
             btnStats: document.getElementById('btnStats'),
             btnHome: document.getElementById('btnHome'),
+            btnBackupTxt: document.getElementById('btnBackupTxt'),
             
             // Toast
             toastContainer: document.getElementById('toastContainer')
@@ -186,6 +187,10 @@ const UI = {
         // Header actions
         this.elements.btnHome.addEventListener('click', () => {
             this.goToHome();
+        });
+        
+        this.elements.btnBackupTxt.addEventListener('click', () => {
+            this.downloadBackupTxt();
         });
         
         this.elements.btnExport.addEventListener('click', () => {
@@ -1427,6 +1432,24 @@ const UI = {
     exportData() {
         Storage.createBackup(DataManager.data);
         this.showToast('Dados exportados com sucesso', 'success');
+    },
+    
+    /**
+     * Faz download do backup em TXT
+     */
+    downloadBackupTxt() {
+        if (!BackupManager) {
+            this.showToast('BackupManager não inicializado', 'error');
+            return;
+        }
+        
+        try {
+            BackupManager.downloadBackup(DataManager.data);
+            this.showToast('Backup em TXT baixado com sucesso!', 'success');
+        } catch (error) {
+            console.error('Erro ao fazer download:', error);
+            this.showToast('Erro ao fazer download do backup', 'error');
+        }
     },
     
     /**

@@ -19,7 +19,14 @@ const DataManager = {
      * @returns {boolean} Sucesso
      */
     save() {
-        return Storage.save(this.data);
+        const success = Storage.save(this.data);
+        
+        // Faz backup automático
+        if (success && BackupManager) {
+            BackupManager.autoBackup(this.data);
+        }
+        
+        return success;
     },
     
     // ========================================
