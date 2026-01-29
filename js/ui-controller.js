@@ -95,6 +95,7 @@ const UI = {
             btnExport: document.getElementById('btnExport'),
             btnImport: document.getElementById('btnImport'),
             btnStats: document.getElementById('btnStats'),
+            btnHome: document.getElementById('btnHome'),
             
             // Toast
             toastContainer: document.getElementById('toastContainer')
@@ -183,6 +184,10 @@ const UI = {
         });
         
         // Header actions
+        this.elements.btnHome.addEventListener('click', () => {
+            this.goToHome();
+        });
+        
         this.elements.btnExport.addEventListener('click', () => {
             this.exportData();
         });

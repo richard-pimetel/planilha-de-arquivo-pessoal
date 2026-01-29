@@ -49,6 +49,23 @@ button {
     border-color: var(--neon-cyan);
 }
 
+#btnHome {
+    color: var(--text-secondary);
+    transition: all var(--transition-normal);
+}
+
+#btnHome:hover {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    color: var(--bg-primary);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: scale(1.1);
+}
+
+#btnHome:active {
+    transform: scale(0.95);
+}
+
 .btn-filter {
     background: var(--bg-card);
     color: var(--text-primary);
@@ -119,20 +136,28 @@ button {
 }
 
 .btn-back-home {
-    background: transparent;
-    color: var(--text-secondary);
-    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    color: var(--bg-primary);
+    padding: 0.6rem 1.2rem;
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid transparent;
+    border: 1px solid var(--neon-cyan);
     font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: var(--glow-cyan);
+    transition: all var(--transition-normal);
 }
 
 .btn-back-home:hover {
-    color: var(--neon-cyan);
-    border-color: var(--neon-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-magenta);
+    color: #ffffff;
+}
+
+.btn-back-home:active {
+    transform: translateY(0);
 }
 
 .breadcrumb-separator {
